@@ -1,0 +1,115 @@
+---
+title: Core Features of the Platform
+description: Exploration of essential concepts and capabilities that make Vijay Madhu Documentation a powerful tool for teams.
+---
+
+## Overview
+
+Vijay Madhu Documentation empowers you to create, organize, and share knowledge effectively. You access core features like collaboration tools, advanced search with tagging, and space customization. These capabilities streamline workflows for teams of any size.
+
+<Columns cols={3}>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Invite team members and share docs securely.
+  </Card>
+  <Card title="Search & Tagging" icon="search" href="#search">
+    Find content quickly with smart search and tags.
+  </Card>
+  <Card title="Customization" icon="palette" href="#customization">
+    Tailor your documentation space to match your brand.
+  </Card>
+</Columns>
+
+## Collaboration and Sharing Options
+
+Collaborate seamlessly by inviting users to your documentation space. You control permissions at page, section, or space levels.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Navigate to space settings and add email addresses. Assign roles like editor or viewer.
+  </Step>
+  <Step title="Share Links" icon="share-2">
+    Generate public or private links for specific pages. Set expiration dates for temporary access.
+  </Step>
+  <Step title="Version History" icon="git-branch">
+    Track changes with real-time edits and rollback to previous versions.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use role-based access to ensure contributors edit only assigned sections.
+</Callout>
+
+## Search and Tagging Functionalities
+
+Locate information instantly with full-text search across your space. Enhance discoverability by adding tags to pages.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Enter keywords in the global search bar. Results include page titles, content, and metadata.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Combine tags, authors, and date ranges. For example, search for `api` tagged with `v2.0`.
+  </Tab>
+  <Tab title="Tagging Workflow" icon="tag">
+    Add tags via the page editor. Tags appear as clickable filters in search results.
+  </Tab>
+</Tabs>
+
+| Feature       | Description                          | Use Case                     |
+|---------------|--------------------------------------|------------------------------|
+| Full-Text     | Searches body, titles, and code      | Quick content lookup         |
+| Tag Filters   | Multi-select tags for precise results| Project-specific docs        |
+| Saved Searches| Bookmark frequent queries            | Daily team reporting         |
+
+## Customization of Documentation Spaces
+
+Personalize your space with themes, layouts, and branding. Apply changes globally or per section.
+
+<CodeGroup tabs="JSON,CSS">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "fontFamily": "Inter, sans-serif"
+    },
+    "layout": {
+      "sidebar": true,
+      "searchBar": "top"
+    }
+  }
+  ```
+  ```css
+  :root {
+    --brand-color: #3B82F6;
+  }
+  .doc-header {
+    background: var(--brand-color);
+    color: white;
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Customization" default-open="false">
+
+Configure custom domains and embed widgets.
+
+```javascript
+// Embed a page in your app
+const embedUrl = 'https://docs.vijaymadhu.com/space/page';
+iframe.src = embedUrl + '?theme=dark';
+```
+
+</Expandable>
+
+```mermaid
+graph TD
+    A[Space Settings] --> B[Theme Config]
+    A --> C[Layout Options]
+    B --> D[Apply Colors]
+    C --> E[Sidebar Toggle]
+    D --> F[Preview]
+    E --> F
+    F --> G[Publish]
+```
+
+These features make Vijay Madhu Documentation versatile for technical teams, marketers, and support groups. Start customizing your space today to boost productivity.

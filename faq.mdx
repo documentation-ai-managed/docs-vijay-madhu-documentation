@@ -1,0 +1,136 @@
+---
+title: Frequently Asked Questions
+description: Common queries and solutions related to using the Vijay Madhu Documentation platform.
+---
+
+## Frequently Asked Questions
+
+Welcome to the FAQ for Vijay Madhu Documentation. Find answers to common questions about account setup, document organization, and tool integrations. Use the sections below to resolve issues quickly.
+
+<Columns cols={3}>
+  <Card title="Account Setup" icon="user-plus" href="#account-setup">
+    Get started with your account and troubleshoot access problems.
+  </Card>
+  <Card title="Organization Best Practices" icon="folder" href="#organization">
+    Tips to keep your docs structured and easy to navigate.
+  </Card>
+  <Card title="Tool Integrations" icon="plug" href="#integrations">
+    Connect with GitHub, Slack, and other services.
+  </Card>
+</Columns>
+
+## Account Setup and Access
+
+<ExpandableGroup>
+  <Expandable title="How do you create and set up your account?" default-open="true">
+
+Follow these steps to create your Vijay Madhu Documentation account:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the dashboard at `https://vijaymadhu-docs.com/signup` and enter your email and password.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from `no-reply@vijaymadhu-docs.com` and click it.
+  </Step>
+  <Step title="Create Workspace" icon="home">
+    After login, select **New Workspace** and name it, e.g., `MyProjectDocs`.
+  </Step>
+</Steps>
+
+  </Expandable>
+
+  <Expandable title="What if you encounter access issues?">
+
+<Callout kind="alert">
+  Common issues include unverified emails or expired sessions. Clear your browser cache and try incognito mode.
+</Callout>
+
+| Issue | Solution |
+|-------|----------|
+| Login fails | Reset password via `https://vijaymadhu-docs.com/reset` |
+| 403 Forbidden | Ensure workspace permissions are set to `editor` or higher |
+| Slow loading | Check network; use `>10Mbps` connection |
+
+  </Expandable>
+</ExpandableGroup>
+
+## Document Organization Best Practices
+
+Organize your documentation effectively to improve collaboration and navigation.
+
+<Callout kind="tip">
+  Use folders for versions (e.g., `v1.0/`, `v2.0/`) and tags like `{feature}`, `{bugfix}` for quick searches.
+</Callout>
+
+```mermaid
+graph TD
+    A[Workspace Root] --> B[Projects]
+    B --> C[Docs v1.0]
+    B --> D[Docs v2.0]
+    C --> E[API Reference]
+    C --> F[Tutorials]
+    D --> E
+    D --> F
+```
+
+- Prefix files with dates: `2024-10-15-changelog.mdx`
+- Limit nesting to 3 levels deep
+- Use frontmatter for metadata: `tags: ["api", "guide"]`
+
+<Expandable title="Advanced Folder Structure Example">
+  ```
+  workspace/
+  ├── README.mdx
+  ├── api/
+  │   ├── endpoints.mdx
+  │   └── auth.mdx
+  └── guides/
+      ├── quickstart.mdx
+      └── troubleshooting.mdx
+  ```
+</Expandable>
+
+## Integrations with Other Tools
+
+Integrate Vijay Madhu Documentation with your workflow tools seamlessly.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Sync repos automatically.
+
+    <CodeGroup tabs="CLI,Webhook">
+      ```bash
+      # Install CLI
+      npm install -g vijaymadhu-docs-cli
+
+      # Sync repo
+      vmdocs sync --repo owner/my-repo --token GITHUB_TOKEN
+      ```
+      ```javascript
+      // Webhook payload
+      {
+        "event": "push",
+        "repo": "owner/my-repo",
+        "docsPath": "/docs"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Slack" icon="message-circle">
+    Get notifications for updates.
+
+    <Steps>
+      <Step title="Add Webhook" icon="plug">
+        In Slack, create an incoming webhook at `https://slack.com/apps`.
+      </Step>
+      <Step title="Configure" icon="settings">
+        Paste URL into Vijay Madhu settings: `https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX`
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Test integrations in a staging workspace first to avoid disrupting production docs.
+</Callout>

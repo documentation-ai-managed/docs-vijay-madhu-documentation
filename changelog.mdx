@@ -1,0 +1,138 @@
+---
+title: Changelog
+description: Release notes and updates for the Vijay Madhu Documentation platform, highlighting new features and improvements.
+---
+
+## Overview
+
+Stay informed about the latest releases of Vijay Madhu Documentation. You receive detailed release notes here, organized by version. Check this page regularly to learn about new features, improvements, and fixes that enhance your documentation workflow.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to get updates automatically.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#v120">
+    v1.2.0 - Enhanced search and tagging.
+  </Card>
+  <Card title="Previous Release" icon="package" href="#v110">
+    v1.1.0 - Collaboration tools added.
+  </Card>
+  <Card title="Initial Release" icon="rocket" href="#v100">
+    v1.0.0 - Core organization features.
+  </Card>
+</Columns>
+
+## Upgrade to the Latest Version
+
+Follow these steps to update your Vijay Madhu Documentation instance.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your projects and settings.
+
+    ```bash
+    vmd export --all > backup.json
+    ```
+  </Step>
+  <Step title="Update Package" icon="download">
+    Install the latest version using your package manager.
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Apply database changes.
+
+    <Tabs>
+      <Tab title="Docker" icon="docker">
+        ```bash
+        docker compose exec app vmd migrate
+        ```
+      </Tab>
+      <Tab title="Direct" icon="terminal">
+        ```bash
+        vmd migrate
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Restart your application server.
+  </Step>
+</Steps>
+
+## Release History
+
+<Update label="2024-10-20" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Enhanced search with full-text indexing and fuzzy matching
+- Tagging system for documents and sections
+- Bulk operations for organizing content
+
+## Improvements
+
+- Performance boost in document rendering by 40%
+- Better mobile responsiveness for the editor
+
+## Bug Fixes
+
+- Fixed tagging duplication issues
+- Resolved search indexing lag during high load
+
+</Update>
+
+<Update label="2024-09-15" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Real-time collaboration for multiple editors
+- Commenting system on documentation pages
+- Version history with diff viewer
+
+Example diff viewer usage:
+
+````jsx
+<CodeGroup tabs="Before,After">
+```markdown
+## Old Title
+
+Old content here.
+```
+```markdown
+## Updated Title
+
+Improved content with changes.
+```
+</CodeGroup>
+````
+
+## Bug Fixes
+
+- Fixed sync issues in collaborative editing
+- Corrected permission errors for shared docs
+
+</Update>
+
+<Update label="2024-08-01" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Basic document organization tools
+- Markdown editor with live preview
+- Project and page management dashboard
+
+Get started quickly:
+
+```bash
+npm create vmd@latest my-docs
+cd my-docs
+npm run dev
+```
+
+</Update>
+
+<Expandable title="How to Contribute to Releases" default-open="false">
+
+You help shape future releases by submitting issues and pull requests on GitHub. Focus on clear reproduction steps and proposed fixes.
+
+</Expandable>

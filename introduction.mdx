@@ -1,0 +1,127 @@
+---
+title: Welcome to Vijay Madhu Documentation
+description: An overview of the Vijay Madhu Documentation platform, its purpose, and how it helps users organize and manage project documentation effectively.
+---
+
+## Overview
+
+Vijay Madhu Documentation provides a centralized space to create, organize, and maintain all your project documentation. You can build structured guides, API references, and changelogs with powerful MDX components. The platform supports version control, search, and collaboration, making it ideal for developers, teams, and open-source projects.
+
+<Callout kind="info">
+  Use the brand color `{color: '#3B82F6'}` for custom themes and consistent branding across your docs.
+</Callout>
+
+## Key Benefits
+
+You gain efficiency in project management through these core features.
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder" href="/docs/organization">
+    Group docs by projects, versions, and topics. Search across all content instantly.
+  </Card>
+  <Card title="Rich Components" icon="components" href="/docs/components">
+    Embed interactive elements like tabs, steps, and diagrams without custom code.
+  </Card>
+  <Card title="Collaboration Ready" icon="users" href="/docs/collaboration">
+    Share editable links, track changes, and integrate with GitHub for seamless workflows.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Follow these steps to set up your first documentation site.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up with your email or GitHub account. Verify your email to unlock full features.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Documentation Site" and enter your project name, like "MyApp Docs".
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Create pages using MDX. Start with `introduction.mdx` for your welcome guide.
+  </Step>
+  <Step title="Customize Theme" icon="palette">
+    Set your primary color to `#3B82F6` in site settings for branded styling.
+  </Step>
+</Steps>
+
+## Platform Integrations
+
+Choose your preferred integration method.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for automatic deployments.
+
+    <CodeGroup tabs="YAML,CLI">
+      ```yaml
+      # .github/workflows/docs.yml
+      name: Deploy Docs
+      on: [push]
+      jobs:
+        deploy:
+          runs-on: ubuntu-latest
+          steps:
+            - uses: actions/checkout@v4
+            - name: Deploy to Vijay Madhu
+              run: npx vijay-madhu-deploy
+      ```
+      ```bash
+      # CLI setup
+      npx vijay-madhu init my-project
+      npx vijay-madhu deploy
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Netlify" icon="cloud">
+    Deploy via Netlify for preview branches.
+
+    ```bash
+    # netlify.toml
+    [build]
+      command = "npm run build"
+      publish = "dist"
+    ```
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Maintain consistency with these rules.
+
+- **Primary Color:** `#3B82F6` (use for buttons, links, and accents)
+- **Typography:** System fonts for performance
+- **Icons:** Lucide library for all UI elements
+
+<ExpandableGroup>
+  <Expandable title="Advanced Theming" default-open="false">
+    Customize further with CSS variables:
+
+    ```css
+    :root {
+      --brand-color: #3B82F6;
+      --brand-hover: #2563EB;
+    }
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Frequently Asked Questions
+
+<ExpandableGroup>
+  <Expandable title="How do I migrate existing docs?">
+    Export Markdown files and import via the dashboard. MDX components auto-convert.
+  </Expandable>
+  <Expandable title="Is there API access?">
+    Yes, use REST endpoints for programmatic doc management.
+
+    ```javascript
+    fetch('https://api.vijay-madhu.com/v1/docs', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ content: 'New page' })
+    });
+    ```
+  </Expandable>
+</ExpandableGroup>

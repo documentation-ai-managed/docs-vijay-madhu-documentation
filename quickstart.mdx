@@ -1,0 +1,100 @@
+---
+title: Getting Started with Vijay Madhu Documentation
+description: A step-by-step guide to set up your documentation space quickly and begin organizing your projects.
+---
+
+## Overview
+
+Set up your Vijay Madhu Documentation space in minutes. Follow these steps to create your first documentation area, upload project files, and explore the interface. This guide uses the web interface for simplicity, with CLI options available.
+
+<Callout kind="tip">
+  Brand your space with the color `#3B82F6` in settings for a professional look.
+</Callout>
+
+## Create Your First Documentation Space
+
+Use the dashboard to set up a new space dedicated to your project.
+
+<Steps>
+  <Step title="Sign In" icon="log-in">
+    Visit the Vijay Madhu portal and authenticate with your account credentials.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click the <kbd>New Space</kbd> button. Enter a name like "My Project Docs" and select a template.
+  </Step>
+  <Step title="Configure" icon="settings">
+    Set permissions and integrate with your GitHub repo if needed.
+    
+    ```bash
+    # Optional: Link via CLI
+    vmdocs space link --repo https://github.com/yourusername/myproject
+    ```
+  </Step>
+</Steps>
+
+## Upload Initial Project Files
+
+Add your Markdown files, images, and assets quickly.
+
+<Tabs>
+  <Tab title="Web Drag-and-Drop" icon="upload">
+    Open your space and drag files directly into the editor.
+    
+    Supported formats: `.mdx`, `.png`, `.jpg`, `.json`.
+    
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Drag+Files+Here"
+      alt="Drag and drop files into the documentation space"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="CLI Upload" icon="terminal">
+    Install the CLI tool first.
+    
+    <CodeGroup tabs="npm,yarn">
+    ```bash
+    npm install -g @vijaymadhu/docs-cli
+    ```
+    ```bash
+    yarn global add @vijaymadhu/docs-cli
+    ```
+    </CodeGroup>
+    
+    ```bash
+    vmdocs upload ./docs/ --space "My Project Docs"
+    ```
+  </Tab>
+</Tabs>
+
+## Basic Navigation and Interface Tour
+
+Explore key areas to manage your documentation effectively.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="#sidebar">
+    Access spaces, search docs, and manage versions.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Write MDX with live preview and component suggestions.
+  </Card>
+  <Card title="Preview" icon="eye" href="#preview">
+    Test your docs across devices before publishing.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+  Use keyboard shortcuts like <kbd>Ctrl</kbd>+<kbd>K</kbd> for global search. Customize the layout via user settings.
+</Expandable>
+
+## Next Steps
+
+Publish your space and invite collaborators. Monitor analytics to track views.
+
+| Feature | Description | Shortcut |
+|---------|-------------|----------|
+| Publish | Deploy live docs | <kbd>Ctrl</kbd>+<kbd>P</kbd> |
+| Share | Generate links | Sidebar menu |
+| Export | Download as ZIP | Settings > Export |
+
+Your documentation space is now ready. Organize projects by creating more spaces as needed.

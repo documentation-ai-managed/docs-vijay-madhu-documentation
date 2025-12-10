@@ -1,0 +1,133 @@
+---
+title: Organizing Your Project Documentation
+description: Practical instructions on structuring, categorizing, and maintaining documentation for multiple projects within the platform.
+---
+
+## Overview
+
+Organize your Vijay Madhu Documentation space effectively to manage multiple projects. Create intuitive folder structures, add editable documents, and integrate version control. This guide walks you through each step to keep your docs scalable and maintainable.
+
+<Columns cols={3}>
+  <Card title="Folder Hierarchies" icon="folder" href="#">
+    Build nested structures for APIs, guides, and references.
+  </Card>
+  <Card title="Document Management" icon="edit-3" href="#">
+    Add, edit, and collaborate on MDX files seamlessly.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Use Git basics to track changes and collaborate.
+  </Card>
+</Columns>
+
+## Creating Folders and Hierarchies
+
+Start by creating folders to categorize your content. Use hierarchies like `projects/my-app/api` for project-specific docs.
+
+<Steps>
+  <Step title="Access Folders" icon="folder-open">
+    Navigate to your workspace sidebar. Click the `+` icon next to root.
+  </Step>
+  <Step title="Create Nested Folders" icon="plus">
+    Enter folder name, e.g., `guides`. Repeat inside to add `api`, `quickstarts`.
+  </Step>
+  <Step title="Reorder and Rename" icon="settings">
+    Drag folders to reorder. Right-click to rename or delete.
+  </Step>
+</Steps>
+
+View a sample hierarchy:
+
+```mermaid
+graph TD
+    A[Root] --> B[projects]
+    B --> C[my-app]
+    C --> D[api]
+    C --> E[guides]
+    C --> F[references]
+    E --> G[quickstart]
+    E --> H[troubleshooting]
+```
+
+| Level | Folder Example | Purpose |
+|-------|----------------|---------|
+| 1     | `projects`     | Group by project |
+| 2     | `my-app`       | App-specific docs |
+| 3     | `api`          | Endpoints and SDKs |
+| 3     | `guides`       | User tutorials |
+
+<Callout kind="tip">
+  Limit depth to 4 levels to avoid navigation issues.
+</Callout>
+
+## Adding and Editing Documents
+
+Add new MDX files directly in folders. Edit with the built-in previewer.
+
+<Tabs>
+  <Tab title="Web Editor" icon="edit">
+    Click `New Document` in a folder. Write in Markdown with live preview.
+    
+    Save with `Cmd+S` (`Ctrl+S` on Windows).
+  </Tab>
+  <Tab title="Local Markdown" icon="file-text">
+    Create `quickstart.mdx` locally. Push via Git (see below).
+  </Tab>
+</Tabs>
+
+Example document structure:
+
+<CodeGroup tabs="Frontmatter,Content">
+  ```yaml
+  ---
+  title: Quickstart Guide
+  description: Get started with Vijay Madhu API.
+  ---
+  ```
+  ```markdown
+  ## Installation
+  
+  ```bash
+  npm install @vijaymadhu/sdk
+  ```
+  
+  Import and use the SDK.
+  ```
+</CodeGroup>
+
+## Version Control Basics
+
+Integrate Git for tracking changes. Connect your repo to the platform.
+
+<Steps>
+  <Step title="Connect Repo" icon="git-branch">
+    Go to Settings > Git Integration. Add your GitHub repo URL.
+  </Step>
+  <Step title="Commit Changes" icon="save">
+    Edit docs, stage with `git add .`, commit with message.
+  </Step>
+  <Step title="Pull Requests" icon="git-pull-request">
+    Create PRs for reviews before merging.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="bash,npm">
+  ```bash
+  git add docs/
+  git commit -m "Add quickstart guide"
+  git push origin main
+  ```
+  ```bash
+  npm run docs:build  # If using a docs script
+  git push
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Git Tips" default-open="false">
+  Use branches like `docs/feature/api-v2` for major updates.
+  
+  Protect `main` branch with required reviews.
+</Expandable>
+
+<Callout kind="success">
+  Consistent versioning keeps your docs reliable across teams.
+</Callout>
